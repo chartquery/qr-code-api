@@ -68,7 +68,7 @@ Generate a styled QR code via GET. Output: SVG (default) or PNG. Supports dot st
 | `title` | query | string | — | SVG <title> element shown as a browser tooltip and used by screen readers. Example: ?title=ChartQuery+Website |
 | `desc` | query | string | — | SVG <desc> element for extended accessibility description. Example: ?desc=Scan+to+visit+https://chartquery.com |
 | `format` | query | string (`svg`, `png`) | — | Output format. Default: svg. Use png to get a raster image. SVG is lossless and scalable; PNG is pixel-based and suitable for email, PDF or messaging. Example: ?format=png |
-| `share` | query | boolean (`false`, `true`) | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
+| `share` | query | boolean | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
 
 ### Python example
 
