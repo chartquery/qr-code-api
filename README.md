@@ -50,25 +50,25 @@ Generate a styled QR code via GET. Output: SVG (default) or PNG. Supports dot st
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `data` | query | string | ✅ | Data to encode in the QR code. Examples: |
-| `size` | query | number | — | Output size in pixels (width = height). Default: 200. Examples: ?size=200 (thumbnail), ?size=300 (standard), ?size=400 (large), ?size=600 (poster). For print, use the unit param with mm/cm instead. |
-| `ec_level` | query | string (`L`, `M`, `Q`, `H`) | — | Error correction level. Default: M. Higher levels allow more damage/obscuring before the code becomes unreadable. |
-| `dot_type` | query | string (`square`, `rounded`, `dots`, `diamond`, `classy`, `classy-rounded`) | — | Module (dot) shape. Default: `square`. Controls the visual style of each QR code module. |
-| `color` | query | string | — | Module color as CSS hex. Default: #000. Examples: ?color=%236366f1 (indigo), ?color=%23dc2626 (red), ?color=%23059669 (green), ?color=%230891b2 (teal). Use %23 to URL-encode #. For gradient objects, use POST instead. |
-| `shape` | query | string (`square`, `circle`) | — | Overall QR code shape. Default: square. Use circle to clip the entire QR into a circle: great for profile/avatar-style codes. Example: ?shape=circle&dot_type=dots |
-| `dot_size` | query | number | — | Module size ratio between 0.1 and 1. Default: 1 (full). Values below 1 add spacing between modules for a lighter look. Example: ?dot_size=0.85 |
-| `background` | query | string | — | Background color. Default: #fff. Set to transparent for no background. Example: ?background=%230f172a for dark background. Use %23 to encode #. |
-| `margin` | query | number | — | Quiet zone width in modules around the QR code. Default: 4. Minimum recommended by the QR standard: 4. Example: ?margin=2 (compact) or ?margin=6 (extra padding). |
-| `version` | query | number | — | QR version from 1 to 40 (determines grid size and data capacity). Leave unset for auto-selection based on data length and ec_level. Example: ?version=5 |
-| `mode` | query | string (`auto`, `numeric`, `alphanumeric`, `byte`) | — | Encoding mode. Default: auto (best mode selected for the data). Use numeric for digits-only, alphanumeric for uppercase + digits, byte for arbitrary text/UTF-8. Example: ?mode=numeric |
-| `mask` | query | number | — | Mask pattern from 0 to 7. Default: auto (best mask selected to minimize visual patterns). Only set manually if you need a deterministic output. Example: ?mask=3 |
-| `unit` | query | string (`px`, `mm`, `in`, `cm`) | — | Measurement unit for the size param. Default: px. Use mm, in or cm with the size param for print-ready output. Example: ?size=50&unit=mm |
-| `xml_declaration` | query | boolean | — | Prepend an XML declaration (<?xml version="1.0" encoding="UTF-8"?>) to the SVG output. Useful when the SVG will be used as a standalone XML file. Default: false. Example: ?xml_declaration=true |
-| `aria_label` | query | string | — | Accessible label added as aria-label on the SVG element. Example: ?aria_label=QR+code+linking+to+chartquery.com |
-| `title` | query | string | — | SVG <title> element shown as a browser tooltip and used by screen readers. Example: ?title=ChartQuery+Website |
-| `desc` | query | string | — | SVG <desc> element for extended accessibility description. Example: ?desc=Scan+to+visit+https://chartquery.com |
-| `format` | query | string (`svg`, `png`) | — | Output format. Default: svg. Use png to get a raster image. SVG is lossless and scalable; PNG is pixel-based and suitable for email, PDF or messaging. Example: ?format=png |
-| `share` | query | boolean | — | Set share=true to persist the config and receive JSON instead of an image: { id, render_url, view_url, embed_url, expires_in }. Free plan: 3-day expiry with watermark. Paid plan: 6-month expiry, no branding. |
+| `data` | query | string | ✅ | Data to encode in the QR code. |
+| `size` | query | number | — | Width and height of the code, in the selected unit. **Default:** `200` pixels. |
+| `ec_level` | query | string (`L`, `M`, `Q`, `H`) | — | Error correction. **Default:** `M`. A higher level survives more damage. |
+| `dot_type` | query | string (`square`, `rounded`, `dots`, `diamond`, `classy`, `classy-rounded`) | — | Shape of each module. **Default:** `square`. |
+| `color` | query | string | — | Module color as CSS hex. **Default:** `#000`. Paste the raw value, including `#`. |
+| `shape` | query | string (`square`, `circle`) | — | Outer shape of the code. **Default:** `square`. |
+| `dot_size` | query | number | — | Module size ratio, from `0.1` to `1`. **Default:** `1`, which fills each cell. |
+| `background` | query | string | — | Background color. **Default:** `#fff`. Paste the raw value, including `#`. |
+| `margin` | query | number | — | Quiet zone around the code, in modules. **Default:** `4`. The QR spec recommends at least 4. |
+| `version` | query | number | — | QR version, from 1 to 40. It sets the grid size and the capacity. |
+| `mode` | query | string (`auto`, `numeric`, `alphanumeric`, `byte`) | — | Encoding mode. **Default:** `auto`. |
+| `mask` | query | number | — | Mask pattern, from 0 to 7. |
+| `unit` | query | string (`px`, `mm`, `in`, `cm`) | — | Unit for `size`. **Default:** `px`. |
+| `xml_declaration` | query | boolean | — | Prepend an XML declaration to the SVG. |
+| `aria_label` | query | string | — | Accessible name on the SVG. |
+| `title` | query | string | — | SVG title, shown as a tooltip. |
+| `desc` | query | string | — | Longer SVG description. |
+| `format` | query | string (`svg`, `png`) | — | Output format. **Default:** `svg`. |
+| `share` | query | boolean | — | Persist the result and return share URLs instead of the image. |
 
 ### Python example
 
